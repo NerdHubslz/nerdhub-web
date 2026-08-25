@@ -16,20 +16,26 @@
                 <x-nav-link :href="route('home')" :active="request()->routeIs('home')">
                     {{ __('Home') }}
                 </x-nav-link>
-                <x-nav-link :href="route('news.index')" :active="request()->routeIs('news.index')">
+                <x-nav-link :href="route('news.index')" :active="request()->routeIs('news.*')">
                     {{ __('Notícias') }}
                 </x-nav-link>
-                <x-nav-link :href="route('ltd')" :active="request()->routeIs('ltd')">
+                <x-nav-link :href="route('ltd')" :active="request()->routeIs('ltd*')">
                     {{ __('LTD') }}
-                    <x-nav-link :href="route('podpink')" :active="request()->routeIs('podpink')">
-                        {{ __('PodPink') }}
-                    </x-nav-link>
+                </x-nav-link>
+                <x-nav-link :href="route('podpink')" :active="request()->routeIs('podpink')">
+                    {{ __('PodPink') }}
                 </x-nav-link>
                 <x-nav-link :href="route('events.index')" :active="request()->routeIs('events.*')">
                     {{ __('Eventos') }}
                 </x-nav-link>
-                <x-nav-link :href="route('educators.index')" :active="request()->routeIs('educators.index')">
+                <x-nav-link :href="route('educators.index')" :active="request()->routeIs('educators.*')">
                     {{ __('Educadores') }}
+                </x-nav-link>
+                <x-nav-link :href="route('atletica')" :active="request()->routeIs('atletica')">
+                    {{ __('Atlética') }}
+                </x-nav-link>
+                <x-nav-link :href="route('about')" :active="request()->routeIs('about')">
+                    {{ __('Sobre') }}
                 </x-nav-link>
             </div>
 
@@ -106,14 +112,26 @@
             <x-responsive-nav-link :href="route('home')" :active="request()->routeIs('home')">
                 {{ __('Home') }}
             </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('news.index')" :active="request()->routeIs('news.*')">
+                {{ __('Notícias') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('ltd')" :active="request()->routeIs('ltd*')">
+                {{ __('LTD') }}
+            </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('podpink')" :active="request()->routeIs('podpink')">
                 {{ __('PodPink') }}
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('events.index')" :active="request()->routeIs('events.*')">
                 {{ __('Eventos') }}
             </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('educators.index')" :active="request()->routeIs('educators.index')">
-            {{ __('Educadores') }}
+            <x-responsive-nav-link :href="route('educators.index')" :active="request()->routeIs('educators.*')">
+                {{ __('Educadores') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('atletica')" :active="request()->routeIs('atletica')">
+                {{ __('Atlética') }}
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('about')" :active="request()->routeIs('about')">
+                {{ __('Sobre') }}
             </x-responsive-nav-link>
         </div>
 

@@ -89,15 +89,36 @@
                             <div class="bg-gray-50 dark:bg-gray-700/50 rounded-xl p-6 border border-gray-100 dark:border-gray-700 mb-10">
                                 <div class="flex items-center gap-4">
                                     <div class="flex -space-x-3 overflow-hidden">
-                                        @for($i = 0; $i < min($project->member_count, 5); $i++)
-                                            <img class="inline-block h-12 w-12 rounded-full ring-2 ring-white dark:ring-gray-800" src="https://ui-avatars.com/api/?name=Membro+{{ $i+1 }}&color=7F9CF5&background=EBF4FF" alt="">
-                                        @endfor
+                                        @forelse($project->users->take(5) as $user)
+                                            <img class="inline-block h-12 w-12 rounded-full ring-2 ring-white dark:ring-gray-800 object-cover" 
+                                                 src="{{ $user->avatar ? asset('storage/' . $user->avatar) : 'https://ui-avatars.com/api/?name=' . urlencode($user->name) . '&color=7F9CF5&background=EBF4FF' }}" 
+                                                 alt="{{ $user->name }}"
+                                                 title="{{ $user->name }}">
+                                        @empty
+                                            <span class="text-sm text-gray-400">Nenhum participante vinculado</span>
+                                        @endforelse
                                     </div>
                                     <div>
                                         <p class="text-lg font-bold text-gray-800 dark:text-white">{{ $project->member_count }} Participantes</p>
                                         <p class="text-sm text-gray-500 dark:text-gray-400 text-brand-blue font-bold">LTD & Extensionistas</p>
                                     </div>
                                 </div>
+
+                                @if($project->users->isNotEmpty())
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 pt-4 border-t border-gray-200 dark:border-gray-600">
+                                        @foreach($project->users as $member)
+                                            <div class="flex items-center gap-3 p-2 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
+                                                <img class="h-10 w-10 rounded-full object-cover" 
+                                                     src="{{ $member->avatar ? asset('storage/' . $member->avatar) : 'https://ui-avatars.com/api/?name=' . urlencode($member->name) . '&color=7F9CF5&background=EBF4FF' }}" 
+                                                     alt="{{ $member->name }}">
+                                                <div class="overflow-hidden">
+                                                    <p class="text-sm font-semibold text-gray-900 dark:text-white truncate">{{ $member->name }} {{ $member->last_name }}</p>
+                                                    <p class="text-xs text-gray-500 dark:text-gray-400 truncate">{{ $member->position ?? 'Extensionista' }}</p>
+                                                </div>
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endif
                             </div>
 
                             <!-- Gallery & Documents Section -->

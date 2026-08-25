@@ -16,6 +16,7 @@ class Project extends Model
         'url',
         'github_url',
         'status',
+        'client_name',
         'client_type',
         'start_date',
         'technologies',
@@ -35,5 +36,10 @@ class Project extends Model
     public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class);
+    }
+
+    public function getMemberCountAttribute(): int
+    {
+        return $this->relationLoaded('users') ? $this->users->count() : $this->users()->count();
     }
 }

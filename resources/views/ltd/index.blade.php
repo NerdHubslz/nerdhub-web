@@ -41,10 +41,10 @@
                     
                     <div class="flex items-center gap-2">
                         <span class="text-sm text-gray-500 dark:text-gray-400">Filtrar por:</span>
-                        <select class="rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 text-sm focus:ring-brand-blue focus:border-brand-blue">
-                            <option value="all">Todos os projetos</option>
-                            <option value="in-progress">Em andamento</option>
-                            <option value="completed">Concluídos</option>
+                        <select onchange="window.location.href = this.value === 'all' ? '{{ route('ltd') }}' : '{{ route('ltd') }}?status=' + this.value" class="rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 text-sm focus:ring-brand-blue focus:border-brand-blue">
+                            <option value="all" {{ !request('status') || request('status') === 'all' ? 'selected' : '' }}>Todos os projetos</option>
+                            <option value="in-progress" {{ request('status') === 'in-progress' || request('status') === 'Em andamento' ? 'selected' : '' }}>Em andamento</option>
+                            <option value="completed" {{ request('status') === 'completed' || request('status') === 'Concluído' ? 'selected' : '' }}>Concluídos</option>
                         </select>
                     </div>
                 </div>

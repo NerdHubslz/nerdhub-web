@@ -26,6 +26,7 @@ class ProjectFactory extends Factory
             'start_date' => $this->faker->date(),
             'technologies' => $this->faker->randomElements(['React', 'Laravel', 'Tailwind', 'Vue', 'Node.js', 'PostgreSQL'], 3),
             'progress' => $this->faker->numberBetween(0, 100),
+            'status' => 'Em andamento',
             'image' => 'https://picsum.photos/seed/' . $this->faker->uuid . '/800/600',
             'client_name' => $this->faker->company,
             'gallery' => [
@@ -38,5 +39,27 @@ class ProjectFactory extends Factory
                 ['name' => 'Cronograma.xlsx', 'url' => '#', 'size' => '1.1 MB'],
             ],
         ];
+    }
+
+    /**
+     * Indicate that the project is in progress.
+     */
+    public function inProgress(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => 'Em andamento',
+            'progress' => $this->faker->numberBetween(10, 80),
+        ]);
+    }
+
+    /**
+     * Indicate that the project is completed.
+     */
+    public function completed(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'status' => 'Concluído',
+            'progress' => 100,
+        ]);
     }
 }
